@@ -8,28 +8,18 @@ class Cell:
     """
     # A wall speparates a pair of cells in the N-S or W-E cardinal directions
 
-    wall_pairs = {"North": "South",
-                  "South": "North",
-                  "East": "West",
-                  "West": "East"
-                  }
-
     def __init__(self, x: int = 0, y: int = 0) -> None:
         """Create the cell at (x,y) separated by walls"""
 
         self.x, self.y = x, y
-        self.walls = {"North": True,
-                      "South": True,
-                      "East": True,
-                      "West": True
-                      }
+        self.walls = 15
         self.visited = False
-        self._forty_two_cells = False
+        self.forty_two_cells = False
 
     def has_all_wall(self):
         """Checks if the cell is surrounded by all of its walls"""
 
-        return all(self.walls.values())
+        return self._walls
 
     def remove_wall(self, other, wall):
         """Removes the wall between its own and the neighbor"""
