@@ -35,7 +35,7 @@ class MazeGen:
     def retrieve_cell(self, x: int, y: int) -> Cell:
         return self._grid[x][y]
 
-    def find_neighbours(self, x: int, y: int) -> list[Cell]:
+    def find_neighbours(self, cell) -> list[Cell]:
         neighbours = []
         for coord, (dir_x, dir_y) in directions:
             cell_x, cell_y = Cell.x + dir_x, Cell.y + dir_y
@@ -45,7 +45,7 @@ class MazeGen:
                     neighbours.append((coord, neighbour))
         return neighbours
 
-    def make_maze(self):
+    def make_walled_maze(self):
         maze_area = self._width * self._heigth
         cell_stack = []
         current_cell = self.retrieve_cell(0, 0)
@@ -68,14 +68,13 @@ class MazeGen:
 
     def set_borders(self) -> None:
         self._borders = []
-        cell_stack = self.make_maze()
+        cell_stack = self.make_walled_maze()
         maze_edges = [(0, self._width - 1), (0, self._heigth - 1)]
         for cell in cell_stack:
             if cell.x in maze_edges[0] or cell.y in maze_edges[1]:
                 self._borders.append(cell)
 
-    def break_wall(self, maze_grid: list[list[type[Cell]]]) -> None:
-        pass
+    def generate_maze(self):
 # Debugging helping functions:
 
 
@@ -85,8 +84,11 @@ def create_maze() -> None:
         True, 1
     )
     maze.create_grid()
-    print(maze.make_maze())
-    print(len(maze.make_maze()))
+    print(maze.make_walled_maze())
+    print(len(maze.make_walled_maze()))
+    maze.set_borders()
+    print(f"Borders: {maze._borders}")
+    print(f"Borders: {}")
 
 
 if __name__ == "__main__":

@@ -7,6 +7,13 @@ class Cell:
 
     """
     # A wall speparates a pair of cells in the N-S or W-E cardinal directions
+    wall_pairs = {"N": "S", "S": "N", "E": "W", "W": "E"}
+    wall_values = {
+        "N": 1,
+        "E": 2,
+        "S": 4,
+        "W": 8
+    }
 
     def __init__(self, x: int = 0, y: int = 0) -> None:
         """Create the cell at (x,y) separated by walls"""
@@ -21,11 +28,11 @@ class Cell:
 
         return self._walls
 
-    def remove_wall(self, other, wall):
+    def remove_wall(self, other, wall: int):
         """Removes the wall between its own and the neighbor"""
 
-        self.walls[wall] = False
-        other.walls[Cell.wall_pairs[wall]] = False
+        self.walls = 
+        other.walls[Cell.wall_pairs[wall]] = 
 
     # def check_neighbors(self, cols, rows, grid_cells):
     #     neighbors = []
