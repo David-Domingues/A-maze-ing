@@ -17,7 +17,7 @@ class Maze:
         self.maze_map = [[Cell(x, y) for y in range(ny)]
                          for x in range(nx)]
 
-    def retrieve_cell(self, x, y):
+    def retrieve_cell(self, x: int, y: int):
         """Retrieves the Cell object at (x, y)"""
 
         return self.maze_map[x][y]

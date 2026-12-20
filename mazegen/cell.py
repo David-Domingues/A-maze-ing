@@ -1,3 +1,4 @@
+
 class Cell:
     """A singular cell in the maze
 
@@ -7,12 +8,15 @@ class Cell:
 
     """
     # A wall speparates a pair of cells in the N-S or W-E cardinal directions
-    wall_pairs = {"N": "S", "S": "N", "E": "W", "W": "E"}
+    wall_pairs = {"North": "South",
+                  "South": "North",
+                  "East": "West",
+                  "West": "East"}
     wall_values = {
-        "N": 1,
-        "E": 2,
-        "S": 4,
-        "W": 8
+        "North": 1,
+        "East": 2,
+        "South": 4,
+        "West": 8
     }
 
     def __init__(self, x: int = 0, y: int = 0) -> None:
@@ -23,16 +27,16 @@ class Cell:
         self.visited = False
         self.forty_two_cells = False
 
-    def has_all_wall(self):
+    def has_all_walls(self):
         """Checks if the cell is surrounded by all of its walls"""
 
-        return self._walls
+        return self.walls
 
-    def remove_wall(self, other, wall: int):
+    def remove_wall(self, other, wall: str):
         """Removes the wall between its own and the neighbor"""
 
-        self.walls = 
-        other.walls[Cell.wall_pairs[wall]] = 
+        self.walls -= self.wall_values[wall]
+        other.walls -= other.wall_values[other.wall_pairs[wall]]
 
     # def check_neighbors(self, cols, rows, grid_cells):
     #     neighbors = []
@@ -53,3 +57,15 @@ class Cell:
     #     else:
     #         return False
 
+
+# def main():
+#     cell = Cell()
+#     other_cell = Cell(1, 0)
+#     print(cell.walls)
+#     cell.remove_wall(other_cell, "East")
+#     print(cell.walls)
+#     print(other_cell.walls)
+
+
+# if __name__ == "__main__":
+#     main()
