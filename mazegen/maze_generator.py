@@ -40,9 +40,9 @@ class MazeGen:
         neighbours = []
         for coord, (dir_x, dir_y) in directions:
             cell_x, cell_y = cell.x + dir_x, cell.y + dir_y
-            neighbour = self.retrieve_cell(cell_x, cell_y)
             if (0 <= cell_x < self._width) and (0 <= cell_y < self._heigth):
-                if neighbour.has_all_walls() == 15:
+                neighbour = self.retrieve_cell(cell_x, cell_y)
+                if neighbour.has_all_walls() == 15 and not neighbour.visited:
                     neighbours.append((coord, neighbour))
         return neighbours
 
@@ -69,60 +69,58 @@ class MazeGen:
             cell_count += 1
         return cell_stack
 
-    def set_borders(self) -> None:
-        # TODO refactor this code in a better manner
-        self._borders = []
-        cell_stack = self.make_walled_maze()
-        maze_edges = [(0, self._width - 1), (0, self._heigth - 1)]
-        for cell in cell_stack:
-            if cell.x in maze_edges[0] or cell.y in maze_edges[1]:
-                if cell.x == 0 and cell.y == 0:
-                    self._borders.append((cell, "Upleft"))
-                elif cell.x == self._width - 1 and cell.y == 0:
-                    self._borders.append((cell, "Uprigth"))
-                elif cell.x == 0 and cell.y == self._heigth - 1:
-                    self._borders.append((cell, "Downleft"))
-                elif cell.x == self._width - 1 and cell.y == self._heigth - 1:
-                    self._borders.append((cell, "Downrigth"))
-                elif cell.x == 0:
-                    self._borders.append((cell, "West"))
-                elif cell.x == self._width - 1:
-                    self._borders.append((cell, "East"))
-                elif cell.y == 0:
-                    self._borders.append((cell, "North"))
-                elif cell.y == self._heigth - 1:
-                    self._borders.append((cell, "South"))
+    # def set_borders(self) -> None:
+    #     # TODO refactor this code in a better manner
+    #     self._borders = []
+    #     cell_stack = self.make_walled_maze()
+    #     maze_edges = [(0, self._width - 1), (0, self._heigth - 1)]
+    #     for cell in cell_stack:
+    #         if cell.x in maze_edges[0] or cell.y in maze_edges[1]:
+    #             if cell.x == 0 and cell.y == 0:
+    #                 self._borders.append((cell, "Upleft"))
+    #             elif cell.x == self._width - 1 and cell.y == 0:
+    #                 self._borders.append((cell, "Uprigth"))
+    #             elif cell.x == 0 and cell.y == self._heigth - 1:
+    #                 self._borders.append((cell, "Downleft"))
+    #             elif cell.x == self._width - 1 and cell.y == self._heigth - 1:
+    #                 self._borders.append((cell, "Downrigth"))
+    #             elif cell.x == 0:
+    #                 self._borders.append((cell, "West"))
+    #             elif cell.x == self._width - 1:
+    #                 self._borders.append((cell, "East"))
+    #             elif cell.y == 0:
+    #                 self._borders.append((cell, "North"))
+    #             elif cell.y == self._heigth - 1:
+    #                 self._borders.append((cell, "South"))
 
     def generate_maze(self):
         # TODO: maze_area should be in the class
         # TODO: define the border functions so it does not break them
-        maze_area = self._width * self._heigth
-        cell_stack = []
         entry_x, entry_y = self._entry[0], self._entry[1]
         current_cell = self.retrieve_cell(entry_x, entry_y)
-        for _ in range(maze_area):
+        cell_visited = self.make_walled_maze()
+        while any(cell.visited is False for cell in cell_visited):
             neighbours = self.find_neighbours(current_cell)
             if not neighbours:
-                current_cell = cell_stack.pop()
+                current_cell.visited = True
+                current_cell = self._maze.pop()
                 continue
-        direction, next_cell = choice(neighbours)
-        if current_cell not in self._borders[0] and self._borders[1]:
+            direction, next_cell = choice(neighbours)
+            current_cell.visited = True
             current_cell.remove_wall(next_cell, direction)
-        cell_stack.append(current_cell)
-        current_cell = next_cell
+            self._maze.append(current_cell)
+            current_cell = next_cell
 # Debugging helping functions:
 
 
 def create_maze() -> None:
     maze = MazeGen(
-        4, 4, (0, 0), (4, 4),
-        True, 1
+     200, 200, (0, 0), (4, 4),
+     True, 1
     )
     maze.create_grid()
-    print(maze.make_walled_maze())
-    print(len(maze.make_walled_maze()))
+    # maze.set_borders()
     maze.generate_maze()
-    print(maze)
 
 
 def view_borders():
@@ -136,5 +134,5 @@ def view_borders():
 
 
 if __name__ == "__main__":
-    # create_maze()
-    view_borders()
+    create_maze()
+    # view_borders()

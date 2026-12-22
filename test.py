@@ -1,4 +1,4 @@
-from mazegen.maze import Maze
+from mazegen.maze_py import Maze
 
 if __name__ == "__main__":
     # Maze dimensions (ncols, nrows)
