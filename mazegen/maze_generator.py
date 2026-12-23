@@ -110,12 +110,12 @@ class MazeGen:
             current_cell.remove_wall(next_cell, direction)
             self._maze.append(current_cell)
             current_cell = next_cell
-# Debugging helping functions:
+# Debugging functions:
 
 
 def create_maze() -> None:
     maze = MazeGen(
-     200, 200, (0, 0), (4, 4),
+     4, 4, (0, 0), (4, 4),
      True, 1
     )
     maze.create_grid()
